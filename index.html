@@ -148,17 +148,10 @@
   }
   #prompt .caret-sig{color:#ff9ec4;font-weight:700}
   #typed{color:#e9f1ff;letter-spacing:.06em;min-height:1em}
+  #placeholder{color:#55618a;direction:rtl;unicode-bidi:isolate;font-family:"Segoe UI",system-ui,sans-serif;font-size:12px}
+  #placeholder.hide{display:none}
   #caret{display:inline-block;width:7px;height:14px;background:#8ff0c0;animation:blink 1.05s steps(1) infinite}
   @keyframes blink{0%,49%{opacity:1}50%,100%{opacity:0}}
-  #hint{
-    position:fixed;right:12px;bottom:56px;z-index:6;
-    font:400 11.5px/1.5 ui-monospace,Menlo,monospace;color:#8d99bd;direction:rtl;
-    background:rgba(14,18,32,.92);border:1px solid #232b45;border-radius:8px;
-    padding:5px 9px;
-    transition:opacity .5s ease;
-  }
-  #hint.gone{opacity:0}
-  body.revealed #hint{display:none}
 
   #secret{
     position:fixed;left:0;bottom:0;width:1px;height:1px;opacity:.01;
@@ -195,11 +188,11 @@
   <div id="prompt">
     <span class="caret-sig">&gt;</span>
     <span id="typed"></span>
+    <span id="placeholder">اكتب الأكواد الأربعة…</span>
     <span id="caret"></span>
   </div>
 </div>
 
-<div id="hint">اكتب الأكواد الأربعة…</div>
 <input id="secret" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" aria-label="secret">
 
 <script>
@@ -708,7 +701,7 @@ buildArt();
    ============================================================ */
 const input = document.getElementById("secret");
 const typedEl = document.getElementById("typed");
-const hintEl = document.getElementById("hint");
+const placeholderEl = document.getElementById("placeholder");
 let revealed = false;
 
 function focusInput(){
@@ -722,7 +715,7 @@ setTimeout(focusInput, 350);
 
 function onType(){
   const v = input.value;
-  if (v.length > 0) hintEl.classList.add("gone");
+  placeholderEl.classList.toggle("hide", v.length > 0);
   typedEl.textContent = v;
   const n = normalize(v);
   if (n.length === 0) return;
