@@ -15,7 +15,7 @@
      ============================================================ */
   :root{
     --bg:#08060f;
-    --ink:#ffeaf2;
+    --ink:#efece3;
   }
   *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
   html,body{height:100%;margin:0;background:var(--bg);overflow:hidden}
@@ -90,7 +90,7 @@
   }
   .dots{display:flex;gap:5px}
   .dots i{width:8px;height:8px;border-radius:50%;display:block}
-  .dots i:nth-child(1){background:#ff5f57}.dots i:nth-child(2){background:#febc2e}.dots i:nth-child(3){background:#28c840}
+  .dots i:nth-child(1){background:#4e4f54}.dots i:nth-child(2){background:#6b6c70}.dots i:nth-child(3){background:#8b8c90}
   #tab{margin-inline-start:6px;padding:5px 10px;border-radius:6px 6px 0 0;background:#0a0a0b;color:#c9d3ea}
   #bar .right{margin-inline-start:auto;font-size:10px;letter-spacing:.08em;color:#4d5875}
 
@@ -129,7 +129,7 @@
     color:#e6c383;direction:ltr;
   }
   #prompt .caret-sig{color:#e6c383;font-weight:700}
-  #typed{color:#e9f1ff;letter-spacing:.06em;min-height:1em}
+  #typed{color:#efece3;letter-spacing:.06em;min-height:1em}
   #placeholder{color:#55618a;direction:rtl;unicode-bidi:isolate;font-family:"Segoe UI",system-ui,sans-serif;font-size:12px}
   #placeholder.hide{display:none}
   #caret{display:inline-block;width:7px;height:14px;background:#e6c383;animation:blink 1.05s steps(1) infinite}
@@ -216,7 +216,7 @@ from dataclasses import dataclass
 # ---------------------------------------------------------------
 
 TAU = math.pi * 2
-PALETTE = ("#ff5d8f", "#ff2d78", "#ff7a59", "#ffb3c7", "#e879f9")
+PALETTE = ("#fffdf3", "#e6c383", "#8b8c90", "#c09a55")
 
 
 @dataclass
