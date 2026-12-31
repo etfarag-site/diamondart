@@ -29,14 +29,13 @@
   #scene{
     position:fixed;inset:0;overflow:hidden;
     background:
-      radial-gradient(90% 55% at 18% 12%, rgba(120,80,220,.30) 0%, rgba(0,0,0,0) 60%),
-      radial-gradient(80% 50% at 86% 26%, rgba(255,90,160,.16) 0%, rgba(0,0,0,0) 62%),
-      radial-gradient(120% 70% at 50% 18%, #2a1a4d 0%, #150e2c 42%, #0a0718 72%, #05040c 100%);
+      radial-gradient(95% 60% at 50% 14%, rgba(226,190,124,.10) 0%, rgba(0,0,0,0) 62%),
+      radial-gradient(120% 75% at 50% 20%, #14120f 0%, #0b0a09 44%, #060606 74%, #000 100%);
   }
   #scene::after{ /* هالة دافية ورا البوكيه */
     content:"";position:absolute;left:50%;top:34%;width:120vmin;height:120vmin;
     transform:translate(-50%,-50%);pointer-events:none;
-    background:radial-gradient(circle, rgba(255,160,200,.26) 0%, rgba(255,120,180,.11) 34%, rgba(0,0,0,0) 64%);
+    background:radial-gradient(circle, rgba(232,198,132,.13) 0%, rgba(210,175,110,.06) 34%, rgba(0,0,0,0) 64%);
     filter:blur(6px);
   }
   #stars{position:absolute;inset:0;width:100%;height:100%;display:block}
@@ -44,15 +43,13 @@
   /* ---------- البوكيه ---------- */
   #art{
     position:absolute;left:50%;top:47%;
-    width:min(96vw,470px);
-    transform:translate(-50%,-50%) scale(1.06);
+    transform:translate(-50%,-50%) scale(1.20);
     opacity:0;
     transition:opacity 1.1s ease .35s, transform 1.6s cubic-bezier(.2,.8,.25,1) .35s;
-    filter:drop-shadow(0 26px 40px rgba(0,0,0,.55));
     will-change:transform,opacity;
+    filter:drop-shadow(0 0 34px rgba(232,198,132,.16));
   }
-  #art svg{display:block;width:100%;height:auto;overflow:visible}
-  body.revealed #art{opacity:1;transform:translate(-50%,-50%) scale(1)}
+  body.revealed #art{opacity:1;transform:translate(-50%,-50%) scale(1.13)}
 
   /* ---------- النص ---------- */
   #msg{
@@ -65,36 +62,21 @@
   #msg p{
     margin:0;font-family:"Amiri","Noto Naskh Arabic","Traditional Arabic",serif;
     font-size:clamp(19px,5.35vw,24px);line-height:1.9;font-weight:700;letter-spacing:.01em;
-    color:#fff2f7;
-    text-shadow:0 0 22px rgba(255,120,175,.55), 0 2px 14px rgba(0,0,0,.75);
+    color:#f9f5ea;
+    text-shadow:0 0 26px rgba(230,196,128,.34), 0 2px 16px rgba(0,0,0,.85);
   }
   #msg p span{display:block}
   #msg .rule{
     width:52px;height:2px;margin:14px auto 0;border-radius:2px;
-    background:linear-gradient(90deg,rgba(255,255,255,0),#ff9ec4,rgba(255,255,255,0));
+    background:linear-gradient(90deg,rgba(255,255,255,0),#e6c383,rgba(255,255,255,0));
     opacity:.8;
   }
 
-  /* ---------- الفراشات ---------- */
-  .bf{transform-box:fill-box;transform-origin:center;will-change:transform}
-  .wingL{transform-box:fill-box;transform-origin:100% 50%;animation:flutter var(--fw,.42s) ease-in-out infinite alternate}
-  .wingR{transform-box:fill-box;transform-origin:0% 50%;animation:flutter var(--fw,.42s) ease-in-out infinite alternate}
-  .bf-wrap{transform-box:fill-box;transform-origin:center;animation:drift var(--dd,11s) ease-in-out infinite alternate;animation-delay:var(--dl,0s)}
-  @keyframes flutter{from{transform:rotateY(0deg) scaleX(1)}to{transform:rotateY(52deg) scaleX(.55)}}
-  @keyframes drift{
-    0%{transform:translate(0,0) rotate(-6deg)}
-    35%{transform:translate(var(--dx1,10px),var(--dy1,-16px)) rotate(8deg)}
-    70%{transform:translate(var(--dx2,-8px),var(--dy2,10px)) rotate(-4deg)}
-    100%{transform:translate(var(--dx3,6px),var(--dy3,-8px)) rotate(6deg)}
-  }
-  @media (prefers-reduced-motion:reduce){
-    .wingL,.wingR,.bf-wrap{animation:none!important}
-  }
 
   /* ---------- محرر الكود ---------- */
   #code{
     position:fixed;inset:0;z-index:5;direction:ltr;
-    background:#0a0d16;
+    background:#0a0a0b;
     display:flex;flex-direction:column;
     transition:transform 1.25s cubic-bezier(.68,.02,.22,1);
     will-change:transform;
@@ -103,13 +85,13 @@
   body.revealed #code{transform:translateY(-102%)}
   #bar{
     flex:0 0 auto;display:flex;align-items:center;gap:8px;
-    height:38px;padding:0 12px;background:#0d1120;border-bottom:1px solid #1b2135;
-    font:500 11.5px/1 ui-monospace,SFMono-Regular,Menlo,monospace;color:#7d88a6;
+    height:38px;padding:0 12px;background:#0d0d0f;border-bottom:1px solid #1c1c1e;
+    font:500 11.5px/1 ui-monospace,SFMono-Regular,Menlo,monospace;color:#8a8a8c;
   }
   .dots{display:flex;gap:5px}
   .dots i{width:8px;height:8px;border-radius:50%;display:block}
   .dots i:nth-child(1){background:#ff5f57}.dots i:nth-child(2){background:#febc2e}.dots i:nth-child(3){background:#28c840}
-  #tab{margin-inline-start:6px;padding:5px 10px;border-radius:6px 6px 0 0;background:#0a0d16;color:#c9d3ea}
+  #tab{margin-inline-start:6px;padding:5px 10px;border-radius:6px 6px 0 0;background:#0a0a0b;color:#c9d3ea}
   #bar .right{margin-inline-start:auto;font-size:10px;letter-spacing:.08em;color:#4d5875}
 
   #viewport{position:relative;flex:1 1 auto;overflow:hidden;
@@ -118,8 +100,8 @@
   #scroller{position:absolute;inset:0;will-change:transform}
   #gutter{
     position:absolute;inset-block:0;inset-inline-start:0;width:34px;
-    background:#080b13;border-inline-end:1px solid #141a2b;
-    font:400 11px/1.62 ui-monospace,Menlo,monospace;color:#39415a;
+    background:#08080a;border-inline-end:1px solid #17171a;
+    font:400 11px/1.62 ui-monospace,Menlo,monospace;color:#3f3f44;
     text-align:end;padding:10px 8px 0 0;user-select:none;overflow:hidden;
   }
   #lines{
@@ -127,38 +109,43 @@
     padding-inline-start:44px;
     font:400 11.6px/1.62 ui-monospace,SFMono-Regular,Menlo,monospace;
     white-space:pre;direction:ltr;text-align:left;
-    color:#cfd6e4;
+    color:#dedbd2;
   }
-  #lines .kw{color:#c792ea}
-  #lines .cls{color:#ffcb6b}
-  #lines .fn{color:#82aaff}
-  #lines .str{color:#a5e075}
-  #lines .num{color:#f78c6c}
-  #lines .com{color:#5c6784;font-style:italic}
-  #lines .op{color:#89ddff}
-  #lines .dec{color:#ffcb6b}
-  #lines .var{color:#e6ebf5}
+  #lines .kw{color:#e3c07a}
+  #lines .cls{color:#f0e4c6}
+  #lines .fn{color:#d9d3c4}
+  #lines .str{color:#a9a59a}
+  #lines .num{color:#cfae72}
+  #lines .com{color:#565759;font-style:italic}
+  #lines .op{color:#9b9c99}
+  #lines .dec{color:#e3c07a}
+  #lines .var{color:#eceae2}
 
   /* ---------- سطر الإدخال ---------- */
   #prompt{
     flex:0 0 auto;display:flex;align-items:center;gap:8px;
-    height:44px;padding:0 14px;background:#0d1120;border-top:1px solid #1b2135;
+    height:44px;padding:0 14px;background:#0d0d0f;border-top:1px solid #1c1c1e;
     font:400 13px/1 ui-monospace,SFMono-Regular,Menlo,monospace;
-    color:#8ff0c0;direction:ltr;
+    color:#e6c383;direction:ltr;
   }
-  #prompt .caret-sig{color:#ff9ec4;font-weight:700}
+  #prompt .caret-sig{color:#e6c383;font-weight:700}
   #typed{color:#e9f1ff;letter-spacing:.06em;min-height:1em}
   #placeholder{color:#55618a;direction:rtl;unicode-bidi:isolate;font-family:"Segoe UI",system-ui,sans-serif;font-size:12px}
   #placeholder.hide{display:none}
-  #caret{display:inline-block;width:7px;height:14px;background:#8ff0c0;animation:blink 1.05s steps(1) infinite}
+  #caret{display:inline-block;width:7px;height:14px;background:#e6c383;animation:blink 1.05s steps(1) infinite}
   @keyframes blink{0%,49%{opacity:1}50%,100%{opacity:0}}
 
   #secret{
-    position:fixed;left:0;bottom:0;width:1px;height:1px;opacity:.01;
-    border:0;outline:0;padding:0;margin:0;background:transparent;
-    font-size:16px;color:transparent;caret-color:transparent;
-    z-index:7;
+    position:fixed;inset:0;width:100%;height:100%;
+    opacity:.012;
+    border:0;outline:0;padding:0;margin:0;
+    background:transparent;
+    font-size:16px;color:transparent;
+    -webkit-text-fill-color:transparent;caret-color:transparent;
+    z-index:9;cursor:text;
+    -webkit-user-select:text;user-select:text;
   }
+  body.revealed #secret{pointer-events:none;opacity:0}
   @media (min-width:640px){
     #lines{font-size:12.4px}
   }
@@ -168,7 +155,7 @@
 
 <div id="scene">
   <canvas id="stars"></canvas>
-  <div id="art"></div>
+  <canvas id="art"></canvas>
   <div id="msg">
     <p><span>لم احب مثلك العام الماضي،</span><span>ولا احب مثلك الاعوام القادمه</span></p>
     <div class="rule"></div>
@@ -437,7 +424,7 @@ function resize(){
   canvas.width = W * dpr; canvas.height = H * dpr;
   ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   stars = [];
-  const n = Math.round((W * H) / 2600);
+  const n = Math.round((W * H) / 3400);
   for (let i = 0; i < n; i++){
     stars.push({
       x: Math.random() * W,
@@ -445,7 +432,7 @@ function resize(){
       r: Math.random() * 1.25 + 0.35,
       t: Math.random() * 6.28,
       s: 0.4 + Math.random() * 1.1,
-      hue: Math.random() < 0.18 ? (Math.random() < 0.5 ? "#ffd9e8" : "#cfe0ff") : "#ffffff"
+      hue: Math.random() < 0.22 ? "#e6c383" : (Math.random() < 0.4 ? "#cfcfcf" : "#ffffff")
     });
   }
 }
@@ -473,231 +460,332 @@ function drawStars(now){
 }
 
 /* ============================================================
-   ٥) البوكيه (SVG مولّد)
+   ٥) الفن بالكود — بوكيه متكوّن من حروف وأرقام على شبكة زي محرر
    ============================================================ */
-let seed = 20260101;
-function rnd(){ seed = (seed * 1664525 + 1013904223) % 4294967296; return seed / 4294967296; }
-function rr(a, b){ return a + rnd() * (b - a); }
-function hex2rgb(h){ h = h.replace("#",""); return [parseInt(h.slice(0,2),16), parseInt(h.slice(2,4),16), parseInt(h.slice(4,6),16)]; }
-function mixc(a, b, k){
-  const A = hex2rgb(a), B = hex2rgb(b);
-  return "#" + A.map((v, i) => Math.round(v + (B[i] - v) * k).toString(16).padStart(2,"0")).join("");
+const ART_W = 400, ART_H = 470;          // إحداثيات تصميم
+const CELL  = 5.4;                        // حجم خلية الحرف
+const COLS  = Math.floor(ART_W / CELL);
+const ROWS  = Math.floor(ART_H / CELL);
+
+const C_CREAM = "#fffdf3";
+const C_WHITE = "#efece3";
+const C_GOLD  = "#e7c684";
+const C_GOLD2 = "#c09a55";
+const C_GREY  = "#8b8c90";
+const C_DIM   = "#4e4f54";
+
+/* سلّم الحروف: من الخافت للمضيء */
+const RAMP = [" ", ".", ",", ":", ";", "'", "+", "*", "o", "0", "#", "%", "@"];
+const CODEYS = ["{", "}", "(", ")", "<", ">", "/", "\\", "=", "1", "x", "&", "$", "|"];
+
+let artRnd = (function(){ let s = 20260101; return function(){ s = (s * 1103515245 + 12345) % 2147483648; return s / 2147483648; }; })();
+function ar(a, b){ return a + artRnd() * (b - a); }
+
+const artCanvas = document.getElementById("art");
+const actx = artCanvas.getContext("2d");
+let AS = 1, artDPR = Math.min(devicePixelRatio || 1, 2);
+let bouquet = null;
+let artTime = 0;
+
+function drawChar(g, x, y, ch, size, color, alpha){
+  g.globalAlpha = alpha;
+  g.fillStyle = color;
+  g.font = size.toFixed(2) + "px ui-monospace, SFMono-Regular, Menlo, monospace";
+  g.textAlign = "center";
+  g.textBaseline = "middle";
+  g.fillText(ch, x, y);
+  g.globalAlpha = 1;
 }
-function petalPath(w, h){
-  return `M0,0 C${(-w*1.02).toFixed(2)},${(-h*0.34).toFixed(2)} ${(-w*0.86).toFixed(2)},${(-h*1.02).toFixed(2)} 0,${(-h*1.34).toFixed(2)} C${(w*0.86).toFixed(2)},${(-h*1.02).toFixed(2)} ${(w*1.02).toFixed(2)},${(-h*0.34).toFixed(2)} 0,0Z`;
-}
 
-const ROSE_COLORS = [
-  {light:"#ffd7e6", mid:"#ff4f8b", deep:"#b30f52"},   // وردي
-  {light:"#ffe2d6", mid:"#ff7a4d", deep:"#c9331f"},   // كورال
-  {light:"#ffe6fa", mid:"#ff3fa8", deep:"#a80d68"},   // فوشيا
-  {light:"#f0d9ff", mid:"#b64cf0", deep:"#6c17a8"},   // موف
-  {light:"#fff4cf", mid:"#ffbc33", deep:"#d47c00"},   // ذهبي
-  {light:"#ffe9f0", mid:"#ff8fb4", deep:"#d63c72"}    // بمبي
-];
-
-let defs = "";
-let body = "";
-
-ROSE_COLORS.forEach((c, i) => {
-  defs += `<radialGradient id="rg${i}" cx="42%" cy="34%" r="72%">
-      <stop offset="0%" stop-color="${c.light}"/><stop offset="58%" stop-color="${c.mid}"/><stop offset="100%" stop-color="${c.deep}"/>
-    </radialGradient>
-    <linearGradient id="pg${i}" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="${c.light}"/><stop offset="68%" stop-color="${c.mid}"/><stop offset="100%" stop-color="${c.deep}"/>
-    </linearGradient>`;
-});
-
-function rose(cx, cy, R, ci, rot){
-  const c = ROSE_COLORS[ci % ROSE_COLORS.length];
-  const gid = "rg" + (ci % ROSE_COLORS.length);
-  const pid = "pg" + (ci % ROSE_COLORS.length);
-  let o = `<g transform="translate(${cx.toFixed(1)},${cy.toFixed(1)}) rotate(${rot.toFixed(1)})">`;
-  o += `<circle r="${(R * 0.99).toFixed(1)}" fill="url(#${gid})"/>`;
-  const rings = [
-    {n: 10, r: 1.00, s: 1.00},
-    {n: 8,  r: 0.78, s: 0.87},
-    {n: 6,  r: 0.57, s: 0.73},
-    {n: 5,  r: 0.39, s: 0.59},
-    {n: 4,  r: 0.23, s: 0.47}
+/* ---------- هندسة البوكيه ---------- */
+function roseLayout(){
+  const CX = 200, CY = 200;
+  const rows = [
+    {y: 132, w: 0,   n: 1, R: 52},
+    {y: 180, w: 136, n: 2, R: 50},
+    {y: 228, w: 200, n: 2, R: 48},
+    {y: 276, w: 74,  n: 1, R: 38}
   ];
-  rings.forEach((ring, ri) => {
-    for (let i = 0; i < ring.n; i++){
-      const a = (360 / ring.n) * i + ri * 24 + rr(-4, 4);
-      const L = R * 0.47 * ring.s * rr(0.95, 1.05);
-      const W = L * 0.94;
-      const d = R * ring.r * 0.55;
-      o += `<g transform="rotate(${a.toFixed(1)}) translate(0,${(-d).toFixed(1)})">
-        <path d="${petalPath(W, L)}" fill="url(#${pid})" stroke="${c.deep}" stroke-opacity="0.26" stroke-width="0.8"/>
-        <path d="M${(-W * 0.52).toFixed(1)},${(-L * 0.30).toFixed(1)} C${(-W * 0.26).toFixed(1)},${(-L * 0.70).toFixed(1)} ${(W * 0.26).toFixed(1)},${(-L * 0.70).toFixed(1)} ${(W * 0.52).toFixed(1)},${(-L * 0.30).toFixed(1)}"
-              fill="none" stroke="${c.light}" stroke-opacity="0.30" stroke-width="1.1"/>
-      </g>`;
+  const out = [];
+  rows.forEach(row => {
+    for (let i = 0; i < row.n; i++){
+      const t = row.n === 1 ? 0.5 : i / (row.n - 1);
+      out.push({
+        x: CX + (t - 0.5) * row.w + ar(-2, 2),
+        y: row.y + Math.sin(t * Math.PI) * -5 + ar(-2, 2),
+        R: row.R * ar(0.96, 1.04),
+        rot: ar(0, 6.28)
+      });
     }
   });
-  o += `<circle r="${(R * 0.105).toFixed(1)}" fill="${c.deep}" opacity="0.88"/>`;
-  o += `<circle r="${(R * 0.048).toFixed(1)}" fill="${c.light}" opacity="0.85"/>`;
-  o += `</g>`;
-  return o;
+  // براعم صغيرة على الجناب
+  [[-1, 0.55], [1, 0.5]].forEach(([side, k]) => {
+    out.push({x: CX + side * ar(150, 166), y: 236 + ar(-8, 8), R: ar(26, 30), rot: ar(0, 6.28)});
+  });
+  return {roses: out, CX, CY};
 }
 
-const GREENS = ["#2fae5b", "#3ecf6a", "#1f8f4c", "#57e08a", "#0f7a3d", "#46c47a"];
-
-function leaf(cx, cy, len, ang, c1, c2){
-  const w = len * 0.33;
-  return `<g transform="translate(${cx.toFixed(1)},${cy.toFixed(1)}) rotate(${ang.toFixed(1)})">
-    <path d="M0,0 C${(-w).toFixed(1)},${(-len*0.3).toFixed(1)} ${(-w*0.8).toFixed(1)},${(-len*0.85).toFixed(1)} 0,${(-len).toFixed(1)} C${(w*0.8).toFixed(1)},${(-len*0.85).toFixed(1)} ${w.toFixed(1)},${(-len*0.3).toFixed(1)} 0,0Z"
-      fill="${c1}" stroke="${c2}" stroke-width="0.7" stroke-opacity="0.55"/>
-    <path d="M0,-2 L0,${(-len*0.86).toFixed(1)}" stroke="${c2}" stroke-width="0.9" opacity="0.4"/>
-  </g>`;
+/* حقل الوردة: إضاءة بتقلّ من القلب للأطراف مع حلقات بتلات */
+function roseField(px, py, rose){
+  const dx = px - rose.x, dy = (py - rose.y) / 0.95;
+  const d = Math.sqrt(dx * dx + dy * dy) / rose.R;
+  if (d > 1.12) return 0;
+  const ang = Math.atan2(dy, dx);
+  const rings = 0.62 + 0.38 * Math.sin(d * 9.4 - ang * 1.6 + rose.rot);
+  let b = (1 - Math.min(1, d) * 0.62) * rings;
+  if (d > 0.94) b *= 0.55;                     // حد الوردة أغمق
+  return Math.max(0, Math.min(1, b));
 }
 
 function buildBouquet(){
-  const CX = 200, CY = 196;
-  let s = "";
+  const cv = document.createElement("canvas");
+  cv.width = artCanvas.width; cv.height = artCanvas.height;
+  const g = cv.getContext("2d");
+  g.setTransform(artDPR, 0, 0, artDPR, 0, 0);
+  g.scale(AS, AS);
 
-  // ظل ناعم ورا البوكيه
-  defs += `<radialGradient id="bshadow" cx="50%" cy="50%" r="50%">
-      <stop offset="0%" stop-color="#12041a" stop-opacity="0.55"/>
-      <stop offset="70%" stop-color="#12041a" stop-opacity="0.28"/>
-      <stop offset="100%" stop-color="#12041a" stop-opacity="0"/>
-    </radialGradient>`;
-  s += `<ellipse cx="${CX}" cy="${CY + 44}" rx="168" ry="152" fill="url(#bshadow)"/>`;
+  const {roses, CX, CY} = roseLayout();
+  const font = CELL * 1.34;
+  const grid = new Array(COLS * ROWS).fill(null);
+  const put = (c, r, cell) => { if (c >= 0 && c < COLS && r >= 0 && r < ROWS) grid[r * COLS + c] = cell; };
 
-  // أوراق خلفية على الأطراف
-  for (let i = 0; i < 16; i++){
-    const a = -172 + i * 21 + rr(-5, 5);
-    const rad = rr(96, 128);
-    const x = CX + Math.cos((a * Math.PI) / 180) * rad;
-    const y = CY + Math.sin((a * Math.PI) / 180) * rad * 0.82;
-    s += leaf(x, y, rr(34, 56), a + 90, GREENS[i % GREENS.length], "#0d6b37");
+  // ---- أوراق على الأطراف (خلف الورد) ----
+  for (let i = 0; i < 14; i++){
+    const a = -2.75 + i * 0.42 + ar(-0.05, 0.05);
+    const rad = ar(128, 168);
+    const bx = CX + Math.cos(a) * rad, by = CY + Math.sin(a) * rad * 0.82;
+    const len = ar(26, 44);
+    for (let k = 0; k < 8; k++){
+      const t = k / 7;
+      const px = bx + Math.cos(a) * len * t;
+      const py = by + Math.sin(a) * len * t;
+      const off = Math.sin(t * Math.PI) * len * 0.22;
+      [[1, "/"], [-1, "\\"]].forEach(([sg, ch]) => {
+        const qx = px + Math.cos(a + 1.5708) * off * sg;
+        const qy = py + Math.sin(a + 1.5708) * off * sg;
+        put(Math.floor(qx / CELL), Math.floor(qy / CELL), {ch, col: C_DIM, a: 0.75, size: font});
+      });
+    }
   }
 
-  // سيقان
-  for (let i = 0; i < 5; i++){
-    const x0 = CX - 26 + i * 13;
-    const x1 = CX - 8 + i * 4;
-    s += `<path d="M${(x0).toFixed(1)},${CY + 86} C${(x0).toFixed(1)},${CY + 100} ${(x1).toFixed(1)},${CY + 108} ${(x1).toFixed(1)},${CY + 126}"
-      stroke="${i % 2 ? "#2a9e57" : "#1a7a41"}" stroke-width="3.6" fill="none" stroke-linecap="round" opacity="0.9"/>`;
+  // ---- سيقان قصيرة ----
+  for (let i = 0; i < 4; i++){
+    const x0 = CX - 15 + i * 10;
+    for (let k = 0; k < 6; k++){
+      put(Math.floor((x0 + k * 0.6) / CELL), Math.floor((318 + k * 6.5) / CELL),
+          {ch: "|", col: C_DIM, a: 0.6, size: font});
+    }
   }
 
-  // صفوف الورود
-  const rows = [
-    {y: 104, w: 148, n: 3, R: 33},
-    {y: 150, w: 208, n: 4, R: 37},
-    {y: 198, w: 222, n: 4, R: 39},
-    {y: 242, w: 176, n: 3, R: 35},
-    {y: 276, w: 96,  n: 2, R: 31}
-  ];
-  const roses = [];
-  rows.forEach((row, ri) => {
-    for (let i = 0; i < row.n; i++){
-      const t = row.n === 1 ? 0.5 : i / (row.n - 1);
-      const x = CX + (t - 0.5) * row.w + rr(-4, 4);
-      const y = row.y + Math.sin(t * Math.PI) * -8 + rr(-4, 4);
-      roses.push({x, y, R: row.R * rr(0.9, 1.05), ci: (ri * 2 + i) % ROSE_COLORS.length, rot: rr(-20, 20)});
+  // ---- الورد: من الخلف للأمام، وردة وردة ----
+  const ordered = roses.slice().sort((a, b) => a.y - b.y);
+  ordered.forEach(rose => {
+    const R = rose.R;
+    const c0 = Math.floor((rose.x - R * 1.1) / CELL), c1 = Math.ceil((rose.x + R * 1.1) / CELL);
+    const r0 = Math.floor((rose.y - R * 1.1) / CELL), r1 = Math.ceil((rose.y + R * 1.1) / CELL);
+    for (let r = r0; r <= r1; r++){
+      for (let c = c0; c <= c1; c++){
+        const x = (c + 0.5) * CELL, y = (r + 0.5) * CELL;
+        const dx = x - rose.x, dy = (y - rose.y) / 0.95;
+        let d = Math.sqrt(dx * dx + dy * dy) / R;
+        const ang = Math.atan2(dy, dx);
+        d *= 1 + 0.055 * Math.sin(ang * 5 + rose.rot) + 0.03 * Math.sin(ang * 9 - rose.rot);
+        if (d > 0.99) continue;
+        if (d < 0.10){                                  // قلب الوردة
+          put(c, r, {ch: "@", col: C_GOLD, a: 1, size: font});
+          continue;
+        }
+        // حلقة البتلات: ٣ حلقات، كل حلقة عدد بتلات مختلف وفراغ بينهم
+        const ring = Math.min(2, Math.floor(d / 0.34));
+        const petals = [3, 5, 7][ring];
+        const spin = rose.rot + ring * 0.62;
+        let p = (ang - spin) / (Math.PI * 2) * petals;
+        p = p - Math.floor(p);
+        const rr = d / 0.34 - ring;                     // 0..1 جوه الحلقة
+        const petalBulge = 1 + 0.10 * Math.sin(p * Math.PI);   // البتلة متنفّخة
+        if (p > 0.84 && rr < petalBulge * 0.92) continue;      // فاصل أسود بين البتلات
+        const edge = rr > 0.78 || rr < 0.12;            // حواف البتلة تلمع
+        let ch, col, alpha;
+        if (edge){
+          ch = ring === 2 ? (p < 0.5 ? "*" : "#") : ring === 1 ? "*" : "+";
+          col = ring === 2 ? C_CREAM : C_GOLD;
+          alpha = 0.98;
+        } else {
+          ch = ring === 2 ? (p < 0.5 ? "0" : "+") : ring === 1 ? (p < 0.5 ? "o" : "+") : (p < 0.5 ? "~" : "o");
+          col = ring === 2 ? C_WHITE : C_CREAM;
+          alpha = 0.5;
+        }
+        put(c, r, {ch, col, a: alpha, size: font});
+      }
     }
   });
-  // ورود أطراف
-  for (let i = 0; i < 6; i++){
-    const a = rr(0.15, 2.99);
-    roses.push({
-      x: CX + Math.cos(a) * rr(104, 122),
-      y: CY + 42 + Math.sin(a) * rr(34, 62),
-      R: rr(25, 30), ci: (i + 4) % ROSE_COLORS.length, rot: rr(-25, 25)
-    });
+
+  // ---- رسم الشبكة ----
+  for (let r = 0; r < ROWS; r++){
+    for (let c = 0; c < COLS; c++){
+      const cell = grid[r * COLS + c];
+      if (!cell || cell.ch === " ") continue;
+      drawChar(g, (c + 0.5) * CELL, (r + 0.5) * CELL, cell.ch, cell.size, cell.col, cell.a);
+    }
   }
 
-  // أوراق صغيرة تطل من بين الورود
-  roses.forEach((r, i) => {
-    const a = rr(-160, -20);
-    s += leaf(r.x + Math.cos((a * Math.PI) / 180) * r.R * 0.8, r.y + Math.sin((a * Math.PI) / 180) * r.R * 0.8,
-              rr(24, 38), a + 90, GREENS[(i + 2) % GREENS.length], "#0d6b37");
-  });
-
-  roses.sort((a, b) => a.y - b.y);
-  roses.forEach(r => { s += rose(r.x, r.y, r.R, r.ci, r.rot); });
-
-  // نجوم صغيرة بيضاء حوالين البوكيه
-  for (let i = 0; i < 54; i++){
-    const a = rr(0, 6.28), rad = rr(58, 148);
-    const x = CX + Math.cos(a) * rad;
-    const y = CY + 26 + Math.sin(a) * rad * 0.74;
-    const R = rr(1.5, 3.2);
-    s += `<g opacity="${rr(0.6, 0.95).toFixed(2)}"><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${(R * 2.2).toFixed(1)}" fill="#fff3cf" opacity="0.16"/><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${R.toFixed(1)}" fill="#fffdf6"/></g>`;
+  // ---- الشريطة ----
+  const by = 336;
+  for (let side = -1; side <= 1; side += 2){
+    for (let i = 0; i < 18; i++){
+      const t = i / 17;
+      const a = Math.PI * (0.08 + 0.84 * t);
+      const x = CX + side * Math.cos(a) * 54;
+      const y = by - Math.sin(a) * 23;
+      drawChar(g, x, y, i === 0 ? "(" : i === 17 ? ")" : (i % 3 ? "=" : "~"),
+               font * 1.15, i % 4 === 0 ? C_GOLD : C_CREAM, 0.65 + 0.35 * Math.sin(t * Math.PI));
+    }
+  }
+  for (let i = 0; i < 5; i++) drawChar(g, CX - 6 + i * 3, by + ar(-1, 1), i === 2 ? "@" : "#", font, C_GOLD, 0.95);
+  for (let side = -1; side <= 1; side += 2){
+    for (let i = 0; i < 16; i++){
+      const t = i / 15;
+      drawChar(g, CX + side * (6 + t * 12), by + 8 + t * 70,
+               i % 3 === 0 ? "/" : (i % 3 === 1 ? "|" : "\\"), font,
+               i % 4 === 0 ? C_GOLD2 : C_GREY, 0.75 - 0.4 * t);
+    }
   }
 
-  // الشريطة
-  const by = CY + 104;
-  defs += `<linearGradient id="ribbon" x1="0" y1="0" x2="0.4" y2="1">
-      <stop offset="0%" stop-color="#fff6e2"/><stop offset="42%" stop-color="#ffd9a8"/><stop offset="100%" stop-color="#eaa45f"/>
-    </linearGradient>
-    <linearGradient id="ribbonDark" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#e8a864"/><stop offset="100%" stop-color="#c47f3e"/>
-    </linearGradient>`;
-  s += `<g transform="translate(${CX},${by})">
-    <path d="M-8,2 C-17,38 -26,72 -20,110 L-10,100 L-4,110 C2,74 -3,38 -1,2Z" fill="url(#ribbon)" stroke="#c98a4a" stroke-opacity="0.35" stroke-width="0.8"/>
-    <path d="M6,2 C13,36 21,70 16,106 L6,97 L1,106 C-4,72 1,36 3,2Z" fill="url(#ribbon)" stroke="#c98a4a" stroke-opacity="0.35" stroke-width="0.8"/>
-    <path d="M-6,14 C-12,44 -18,72 -14,98" fill="none" stroke="#c98a4a" stroke-opacity="0.22" stroke-width="1"/>
-    <path d="M7,14 C12,42 17,68 14,94" fill="none" stroke="#c98a4a" stroke-opacity="0.22" stroke-width="1"/>
-    <path d="M0,0 C-12,-26 -50,-34 -58,-12 C-66,10 -26,19 0,5Z" fill="url(#ribbon)" stroke="#c98a4a" stroke-opacity="0.35" stroke-width="0.8"/>
-    <path d="M0,0 C12,-26 50,-34 58,-12 C66,10 26,19 0,5Z" fill="url(#ribbon)" stroke="#c98a4a" stroke-opacity="0.35" stroke-width="0.8"/>
-    <path d="M-3,2 C-17,-8 -41,-13 -48,-4 C-54,5 -22,9 -3,2Z" fill="url(#ribbonDark)" opacity="0.26"/>
-    <path d="M3,2 C17,-8 41,-13 48,-4 C54,5 22,9 3,2Z" fill="url(#ribbonDark)" opacity="0.26"/>
-    <ellipse rx="11.5" ry="9.5" fill="url(#ribbon)" stroke="#c98a4a" stroke-opacity="0.4" stroke-width="0.8"/>
-    <ellipse rx="5" ry="4" cy="-1" fill="#fff3d6" opacity="0.6"/>
-  </g>`;
+  // ---- نقاط صغيرة ----
+  for (let i = 0; i < 30; i++){
+    const a = ar(0, 6.28), rad = ar(80, 176);
+    drawChar(g, CX + Math.cos(a) * rad, CY + 26 + Math.sin(a) * rad * 0.74,
+             artRnd() < 0.5 ? "." : "'", font * 0.95, artRnd() < 0.4 ? C_GOLD2 : C_DIM, ar(0.4, 0.8));
+  }
 
-  return s;
+  return cv;
 }
 
-/* ---- الفراشات ---- */
-function butterfly(x, y, scale, hue){
-  const up = `hsl(${hue} 96% 70%)`, up2 = `hsl(${(hue + 24) % 360} 92% 52%)`, lo = `hsl(${(hue + 18) % 360} 95% 64%)`;
-  return `<g class="bf-wrap" style="--dd:${(8 + Math.random() * 7).toFixed(1)}s;--dl:-${(Math.random() * 8).toFixed(1)}s;
-      --dx1:${(Math.random() * 30 - 15).toFixed(0)}px;--dy1:${(-16 - Math.random() * 20).toFixed(0)}px;
-      --dx2:${(Math.random() * 26 - 13).toFixed(0)}px;--dy2:${(10 + Math.random() * 16).toFixed(0)}px;
-      --dx3:${(Math.random() * 22 - 11).toFixed(0)}px;--dy3:${(-6 - Math.random() * 12).toFixed(0)}px">
-    <g class="bf" transform="translate(${x},${y}) scale(${scale})">
-      <g class="wingL" style="--fw:${(0.30 + Math.random() * 0.20).toFixed(2)}s">
-        <path d="M-2,-1 C-18,-30 -44,-34 -48,-14 C-51,3 -26,10 -4,4Z" fill="${up}" stroke="#ffffff" stroke-opacity="0.35" stroke-width="0.8"/>
-        <path d="M-3,3 C-14,13 -26,25 -18,29 C-10,33 -3,18 -1,9Z" fill="${lo}" stroke="#ffffff" stroke-opacity="0.3" stroke-width="0.7"/>
-        <circle cx="-30" cy="-16" r="4.2" fill="#ffffff" opacity="0.45"/>
-      </g>
-      <g class="wingR" style="--fw:${(0.30 + Math.random() * 0.20).toFixed(2)}s">
-        <path d="M2,-1 C18,-30 44,-34 48,-14 C51,3 26,10 4,4Z" fill="${up2}" stroke="#ffffff" stroke-opacity="0.35" stroke-width="0.8"/>
-        <path d="M3,3 C14,13 26,25 18,29 C10,33 3,18 1,9Z" fill="${lo}" stroke="#ffffff" stroke-opacity="0.3" stroke-width="0.7"/>
-        <circle cx="30" cy="-16" r="4.2" fill="#ffffff" opacity="0.45"/>
-      </g>
-      <ellipse cx="0" cy="1" rx="2.1" ry="12" fill="#40203f"/>
-      <path d="M-1,-11 C-5,-18 -9,-21 -13,-23" stroke="#40203f" stroke-width="1.1" fill="none" stroke-linecap="round"/>
-      <path d="M1,-11 C5,-18 9,-21 13,-23" stroke="#40203f" stroke-width="1.1" fill="none" stroke-linecap="round"/>
-      <circle cx="-13" cy="-23" r="1.5" fill="#40203f"/><circle cx="13" cy="-23" r="1.5" fill="#40203f"/>
-    </g>
-  </g>`;
-}
+/* ---------- الفراشات ---------- */
+const butterflies = [];
 
-function buildArt(){
-  const art = document.getElementById("art");
-  const bouquet = buildBouquet();
-  let flies = "";
-  const spots = [
-    [84, 108, 0.98, 332], [320, 120, 1.06, 198], [46, 214, 0.86, 44],
-    [356, 218, 0.96, 286], [96, 322, 0.82, 158], [310, 324, 0.92, 14],
-    [146, 44, 0.72, 262], [266, 56, 0.78, 96], [200, 372, 0.74, 48],
-    [66, 62, 0.62, 20], [332, 360, 0.66, 240]
+function makeWingCanvas(flip){
+  const S = 42, cell = 2.7;
+  const cv = document.createElement("canvas");
+  cv.width = Math.ceil(S * artDPR); cv.height = Math.ceil(S * artDPR);
+  const g = cv.getContext("2d");
+  g.setTransform(artDPR, 0, 0, artDPR, 0, 0);
+  const hinge = flip ? 2 : S - 2;        // مكان الاتصال بالجسم
+  const dir = flip ? 1 : -1;
+
+  const lobes = [
+    {cx: hinge + dir * S * 0.32, cy: S * 0.36, rx: S * 0.36, ry: S * 0.27},
+    {cx: hinge + dir * S * 0.24, cy: S * 0.66, rx: S * 0.24, ry: S * 0.19}
   ];
-  spots.forEach(p => { flies += butterfly(p[0], p[1], p[2], p[3]); });
-
-  art.innerHTML = `<svg viewBox="0 0 400 470" xmlns="http://www.w3.org/2000/svg">
-    <defs>${defs}</defs>
-    ${bouquet}
-    ${flies}
-  </svg>`;
+  for (let y = 1; y < S; y += cell){
+    for (let x = 1; x < S; x += cell){
+      let d = -1;
+      for (const L of lobes){
+        const u = (x - L.cx) / L.rx, v = (y - L.cy) / L.ry;
+        const dd = 1 - Math.sqrt(u * u + v * v);
+        if (dd > d) d = dd;
+      }
+      if (d <= 0) continue;
+      const idx = Math.min(RAMP.length - 1, Math.round((0.35 + 0.65 * d) * (RAMP.length - 1)));
+      const ch = d > 0.5 && artRnd() < 0.18 ? CODEYS[Math.floor(artRnd() * CODEYS.length)] : RAMP[idx];
+      const col = d > 0.62 ? C_GOLD : d > 0.3 ? C_CREAM : C_WHITE;
+      drawChar(g, x, y, ch, cell * 1.45, col, 0.7 + 0.3 * d);
+    }
+  }
+  return cv;
 }
-buildArt();
+
+function makeBodyCanvas(){
+  const S = 16;
+  const cv = document.createElement("canvas");
+  cv.width = Math.ceil(S * artDPR); cv.height = Math.ceil(S * artDPR);
+  const g = cv.getContext("2d");
+  g.setTransform(artDPR, 0, 0, artDPR, 0, 0);
+  for (let i = 0; i < 4; i++) drawChar(g, S / 2, 3 + i * 3.4, "|", 5.6, C_WHITE, 0.9);
+  drawChar(g, S / 2 - 3.4, 1.6, "'", 5, C_GREY, 0.85);
+  drawChar(g, S / 2 + 3.4, 1.6, "'", 5, C_GREY, 0.85);
+  return cv;
+}
+
+function buildButterflies(){
+  const spots = [
+    [74, 100, 1.25], [326, 118, 1.3], [42, 208, 1.05],
+    [358, 214, 1.15], [92, 322, 1.0], [312, 328, 1.1],
+    [150, 40, 0.9], [264, 52, 0.95]
+  ];
+  spots.forEach((p, i) => {
+    butterflies.push({
+      x: p[0], y: p[1], s: p[2],
+      wingL: makeWingCanvas(true),
+      wingR: makeWingCanvas(false),
+      body: makeBodyCanvas(),
+      phase: i * 0.85,
+      driftX: ar(5, 13), driftY: ar(4, 10),
+      speed: ar(0.4, 0.7),
+      flap: ar(0.4, 0.75)
+    });
+  });
+}
+
+function drawButterflies(g, t){
+  butterflies.forEach(b => {
+    const dx = Math.sin(t * b.speed + b.phase) * b.driftX;
+    const dy = Math.cos(t * b.speed * 1.35 + b.phase * 1.6) * b.driftY;
+    const rot = Math.sin(t * b.speed * 0.7 + b.phase) * 0.18;
+    const flap = 0.32 + 0.68 * Math.abs(Math.cos(t * b.flap * 5.6 + b.phase));
+
+    g.save();
+    g.translate(b.x + dx, b.y + dy);
+    g.rotate(rot);
+    g.scale(b.s, b.s);
+
+    // الجناح الشمال
+    g.save();
+    g.translate(0, -10);
+    g.scale(flap, 1);
+    g.drawImage(b.wingL, -42, -21, 42, 42);
+    g.restore();
+
+    // الجناح اليمين
+    g.save();
+    g.translate(0, -10);
+    g.scale(flap, 1);
+    g.drawImage(b.wingR, 0, -21, 42, 42);
+    g.restore();
+
+    g.drawImage(b.body, -8, -8, 16, 16);
+    g.restore();
+  });
+}
+
+/* ---------- التحجيم ---------- */
+function sizeArt(){
+  const cssW = Math.min(window.innerWidth * 0.96, 470);
+  const cssH = cssW * (ART_H / ART_W);
+  artCanvas.style.width = cssW + "px";
+  artCanvas.style.height = cssH + "px";
+  artCanvas.width = Math.round(cssW * artDPR);
+  artCanvas.height = Math.round(cssH * artDPR);
+  AS = cssW / ART_W;
+  bouquet = buildBouquet();
+}
+
+function drawArt(t){
+  actx.setTransform(1, 0, 0, 1, 0, 0);
+  actx.clearRect(0, 0, artCanvas.width, artCanvas.height);
+  if (bouquet) actx.drawImage(bouquet, 0, 0);
+  actx.setTransform(artDPR, 0, 0, artDPR, 0, 0);
+  actx.scale(AS, AS);
+  drawButterflies(actx, t);
+  actx.setTransform(1, 0, 0, 1, 0, 0);
+}
+
+sizeArt();
+buildButterflies();
+addEventListener("resize", sizeArt);
 
 /* ============================================================
-   ٦) الإدخال السري
+   ٦) الإدخال السري — خانة حقيقية مغطية الشاشة، اللمسة بتفتح الكيبورد
    ============================================================ */
 const input = document.getElementById("secret");
 const typedEl = document.getElementById("typed");
@@ -706,12 +794,15 @@ let revealed = false;
 
 function focusInput(){
   if (revealed) return;
-  try { input.focus({preventScroll:true}); } catch(e){ input.focus(); }
+  if (document.activeElement === input) return;
+  try { input.focus({ preventScroll: true }); } catch (e) { input.focus(); }
 }
 
-addEventListener("pointerdown", focusInput, {passive:true});
+document.addEventListener("pointerdown", focusInput, { passive: true });
+document.addEventListener("touchend", focusInput, { passive: true });
+document.addEventListener("click", focusInput);
 addEventListener("keydown", () => focusInput());
-setTimeout(focusInput, 350);
+setTimeout(focusInput, 250);
 
 function onType(){
   const v = input.value;
@@ -730,7 +821,7 @@ function reveal(){
   revealed = true;
   input.blur();
   document.body.classList.add("revealed");
-  speed = 130;                     // الكود يطلع لفوق بسرعة
+  speed = 130;
   if (navigator.vibrate) navigator.vibrate([12, 60, 18]);
 }
 
@@ -739,6 +830,7 @@ function reveal(){
    ============================================================ */
 function loop(now){
   drawStars(now);
+  drawArt(now / 1000);
   requestAnimationFrame(loop);
 }
 requestAnimationFrame(loop);
